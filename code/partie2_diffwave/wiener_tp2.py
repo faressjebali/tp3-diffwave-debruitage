@@ -15,9 +15,20 @@ def xcorr_biased(s, P):
     return np.array([np.dot(s[:N - k], s[k:]) / N for k in range(P)])
 
 
+def _completer(s, L):
+    """Zéros : L/2 au début, et à la fin jusqu'à couvrir tout le signal par
+    deux demi-fenêtres (somme des fenêtres de Hann = 1 partout)."""
+    s = np.asarray(s, dtype=float).ravel()
+    H, N = L // 2, len(s)
+    fin = ((H + N - 1) // H) * H + L - H - N    # dernière trame complète
+    return np.concatenate([np.zeros(H), s, np.zeros(fin)])
+
+
 def _wiener_ola(x, P, L, rd_trame):
-    """Cœur commun : rd_trame(idx, rx) renvoie r_d pour la trame idx."""
-    x = np.asarray(x, dtype=float).ravel()
+    """Cœur commun : rd_trame(idx, rx) renvoie r_d pour la trame idx
+    (indices du signal complété par _completer)."""
+    N0 = len(x)
+    x = _completer(x, L)
     N = len(x)
     H = L // 2                          # avancement : recouvrement de 50 %
     win = hann(L, sym=False)            # hann(L, 'periodic')
@@ -30,12 +41,12 @@ def _wiener_ola(x, P, L, rd_trame):
         deb = max(0, s - P + 1)                     # P-1 échantillons passés
         y = lfilter(w, 1.0, x[deb:s + L])[-L:]      # filter(w, 1, x(deb:fin))
         dhat[idx] += win * y                        # overlap-add
-    return dhat
+    return dhat[H:H + N0]                           # longueur d'origine
 
 
 def separation_ola(x, d, P, L):
     """Variante ORACLE (comme separation_ola.m) : r_d sur le signal propre d."""
-    d = np.asarray(d, dtype=float).ravel()
+    d = _completer(d, L)
     return _wiener_ola(x, P, L, lambda idx, rx: xcorr_biased(d[idx], P))
 
 

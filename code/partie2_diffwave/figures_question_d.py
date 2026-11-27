@@ -23,7 +23,7 @@ def lire_zip(nom, membre):
         return z.read(membre)
 
 # --- 1. Nuage de points SI-SDR ---------------------------------------------------
-df = pd.read_csv(io.BytesIO(lire_zip('resultats_wiener_tp2.zip', 'metriques_par_fichier.csv')))
+df = pd.read_csv(io.BytesIO(lire_zip('resultats_wiener_tp2_v2.zip', 'metriques_par_fichier.csv')))
 si = df.pivot(index='fichier', columns='méthode', values='SI-SDR (dB)')
 methodes = {'Wiener TP2 réaliste': ('#257de0', 'v'), 'Wiener TP2 oracle': ('#f47230', 's'),
             'CDiffuSE': ('#00b894', 'o'), 'SGMSE+': ('#f2a600', 'D')}
@@ -56,8 +56,8 @@ def wav_zip(nom, membre):
 
 versions = {'Propre': charger_16k(os.path.join(PROJECT, 'audios', 'clean', EXEMPLE)),
             'Bruité': charger_16k(os.path.join(PROJECT, 'audios', 'noisy', EXEMPLE)),
-            'Wiener TP2 réaliste': wav_zip('resultats_wiener_tp2.zip', f'wiener_tp2_realiste/{EXEMPLE}'),
-            'Wiener TP2 oracle': wav_zip('resultats_wiener_tp2.zip', f'wiener_tp2_oracle/{EXEMPLE}'),
+            'Wiener TP2 réaliste': wav_zip('resultats_wiener_tp2_v2.zip', f'wiener_tp2_realiste/{EXEMPLE}'),
+            'Wiener TP2 oracle': wav_zip('resultats_wiener_tp2_v2.zip', f'wiener_tp2_oracle/{EXEMPLE}'),
             'CDiffuSE': wav_zip('resultats_cdiffuse.zip', f'cdiffuse/{EXEMPLE}'),
             'SGMSE+': wav_zip('resultats_sgmse.zip', f'sgmse/{EXEMPLE}')}
 fig, axes = plt.subplots(3, 2, figsize=(6.3, 4.5), sharex=True, sharey=True)

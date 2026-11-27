@@ -34,7 +34,7 @@ comparé au filtre de Wiener du TP2.
    ```
    pip install numpy scipy pandas soundfile librosa matplotlib pesq pystoi
    cd code/partie2_diffwave
-   python run_wiener_tp2.py      # -> resultats_wiener_tp2.zip
+   python run_wiener_tp2.py      # -> resultats_wiener_tp2_v2.zip
    python diagnostic_rd0.py
    python figures_question_d.py  # -> figs/
    ```
@@ -44,8 +44,8 @@ comparé au filtre de Wiener du TP2.
 | Méthode | PESQ | ESTOI | SI-SDR (dB) | RTF | Matériel |
 |---|---|---|---|---|---|
 | Signal bruité | 2,44 | 0,90 | 9,94 | – | – |
-| Wiener TP2 réaliste | 2,03 | 0,81 | 6,91 | 0,006 | CPU |
-| Wiener TP2 oracle | 2,87 | 0,93 | 15,66 | 0,008 | CPU |
+| Wiener TP2 réaliste | 2,02 | 0,81 | 6,80 | 0,015 | CPU |
+| Wiener TP2 oracle | 2,88 | 0,93 | 15,66 | 0,031 | CPU |
 | CDiffuSE (6 étapes) | 2,80 | 0,88 | 13,14 | 8,49 | CPU i5-1334U |
 | SGMSE+ | 3,26 | 0,94 | 19,28 | 4,50 | GPU T4 |
 

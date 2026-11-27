@@ -3,7 +3,8 @@
 Variantes : « Wiener TP2 oracle » (r_d sur le signal propre) et « Wiener TP2 réaliste »
 (r_d = r_x - r_v, r_v estimé sur les 100 premières ms du signal bruité).
 Scores de bruité / CDiffuSE / SGMSE+ repris des zips existants (lus, jamais modifiés).
-Sortie : TP3/resultats_wiener_tp2.zip.
+Sortie : TP3/resultats_wiener_tp2_v2.zip (v2 : bords complétés par des zéros ;
+l'ancien resultats_wiener_tp2.zip n'est pas modifié).
 Usage : python run_wiener_tp2.py   (depuis n'importe quel dossier)
 """
 import io, os, sys, time, json, glob, shutil, zipfile, tempfile, platform
@@ -100,7 +101,7 @@ dossiers = {'Wiener TP2 réaliste': 'wiener_tp2_realiste', 'Wiener TP2 oracle': 
 temps = {}
 t0 = time.perf_counter()
 for n in names:
-    r_v = xcorr_biased(noisy[n][:T_BRUIT], P)            # une seule fois par fichier
+    r_v = xcorr_biased(noisy[n][:T_BRUIT], P)   # une fois par fichier
     sorties['Wiener TP2 réaliste'][n] = wiener_tp2_realiste(noisy[n], P, L, r_v)
 temps['Wiener TP2 réaliste'] = time.perf_counter() - t0
 t0 = time.perf_counter()
@@ -199,5 +200,5 @@ fig.savefig(os.path.join(FIGS, 'wiener_tp2_spectrogrammes_p232_003.png'), dpi=20
 os.makedirs(os.path.join(OUT, 'code'))
 for f in ['wiener_tp2.py', 'run_wiener_tp2.py']:
     shutil.copy(os.path.join(ICI, f), os.path.join(OUT, 'code', f))
-archive = shutil.make_archive(os.path.join(PROJECT, 'resultats_wiener_tp2'), 'zip', OUT)
+archive = shutil.make_archive(os.path.join(PROJECT, 'resultats_wiener_tp2_v2'), 'zip', OUT)
 print('Zip écrit :', archive)
