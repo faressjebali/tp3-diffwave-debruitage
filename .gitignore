@@ -1,0 +1,9 @@
+# Données, sorties et poids : jamais dans le dépôt
+audios/
+*.wav
+*.zip
+*.pt
+*.ckpt
+figs/
+__pycache__/
+.ipynb_checkpoints/
