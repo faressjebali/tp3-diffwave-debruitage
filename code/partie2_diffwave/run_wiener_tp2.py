@@ -36,7 +36,8 @@ def si_sdr(ref, est):
 
 def scores(ref, est):
     n = min(len(ref), len(est)); ref, est = ref[:n], est[:n]
-    return {'PESQ': pesq(FS, ref, est, 'wb'), 'ESTOI': stoi(ref, est, FS, extended=True),
+    return {'PESQ': pesq(FS, ref, est, 'wb'),
+            'ESTOI': stoi(ref, est, FS, extended=True),
             'SI-SDR (dB)': si_sdr(ref, est)}
 
 def nom_processeur():
