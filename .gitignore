@@ -1,10 +1,10 @@
 # Données, sorties et poids : jamais dans le dépôt
-audios/
+donnees/
+resultats/
+figures/
 *.wav
 *.zip
 *.pt
 *.ckpt
-figs/
 __pycache__/
 .ipynb_checkpoints/
-figures/

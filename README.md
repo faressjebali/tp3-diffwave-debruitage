@@ -35,7 +35,7 @@ python tp_partie1.py 1 2 3 4 5 6 6b 7 8
 
 - **Données** : les 20 fichiers les plus longs (locuteurs p232 et p257) du jeu de test de
   VoiceBank-DEMAND, <https://datashare.ed.ac.uk/handle/10283/2791>. Placer les paires dans
-  `audios/clean/` et `audios/noisy/` à la racine du dépôt (mêmes noms de fichiers) ; les scripts
+  `donnees/audios/clean/` et `donnees/audios/noisy/` (mêmes noms de fichiers) ; les scripts
   rééchantillonnent à 16 kHz.
 - **CDiffuSE** : <https://github.com/neillu23/CDiffuSE> (commit `3fb384b`) ; poids *Base*
   téléchargés automatiquement par le notebook depuis le lien Google Drive du README officiel.
@@ -44,16 +44,16 @@ python tp_partie1.py 1 2 3 4 5 6 6b 7 8
 
 ## Partie 2 : lancer
 
-1. `test_sgmse.ipynb` sur Colab (GPU) → `resultats_sgmse.zip`, à placer à la racine du dépôt.
-2. `test_cdiffuse.ipynb` (Colab, ou en local depuis `code/partie2_diffwave/`) → `resultats_cdiffuse.zip`.
+1. `test_sgmse.ipynb` sur Colab (GPU) → `resultats_sgmse.zip`, à placer dans `resultats/`.
+2. `test_cdiffuse.ipynb` (Colab, ou en local depuis `code/partie2_diffwave/`) → `resultats/resultats_cdiffuse.zip`.
 3. En local :
    ```
    pip install numpy scipy pandas soundfile librosa matplotlib pesq pystoi
    cd code/partie2_diffwave
-   python run_wiener_tp2.py      # -> resultats_wiener_tp2_v2.zip
+   python run_wiener_tp2.py      # -> resultats/resultats_wiener_tp2_v2.zip
    python mesure_temps_wiener.py # temps (médiane de 5), machine au repos
    python diagnostic_rd0.py
-   python figures_question_d.py  # -> figs/
+   python figures_question_d.py  # -> figures/partie2/
    ```
 
 ## Partie 2 : résultats principaux (moyennes sur les 20 fichiers, 16 kHz)

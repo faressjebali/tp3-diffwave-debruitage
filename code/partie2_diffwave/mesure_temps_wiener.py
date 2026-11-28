@@ -14,7 +14,7 @@ sys.path.insert(0, ICI)
 from wiener_tp2 import separation_ola, wiener_tp2_realiste, xcorr_biased
 
 PROJECT = os.path.abspath(os.path.join(ICI, '..', '..'))
-ZIP = os.path.join(PROJECT, 'resultats_wiener_tp2_v2.zip')
+ZIP = os.path.join(PROJECT, 'resultats', 'resultats_wiener_tp2_v2.zip')
 FS, P, L, N_REP = 16000, 50, 640, 5
 T_BRUIT = round(0.1 * FS)
 REP = {'Wiener TP2 réaliste': 'wiener_tp2_realiste',
@@ -40,9 +40,9 @@ def scores(ref, est):
 
 
 names = sorted(os.path.basename(f) for f in
-               glob.glob(os.path.join(PROJECT, 'audios', 'noisy', '*.wav')))
-clean = {n: charger_16k(os.path.join(PROJECT, 'audios', 'clean', n)) for n in names}
-noisy = {n: charger_16k(os.path.join(PROJECT, 'audios', 'noisy', n)) for n in names}
+               glob.glob(os.path.join(PROJECT, 'donnees', 'audios', 'noisy', '*.wav')))
+clean = {n: charger_16k(os.path.join(PROJECT, 'donnees', 'audios', 'clean', n)) for n in names}
+noisy = {n: charger_16k(os.path.join(PROJECT, 'donnees', 'audios', 'noisy', n)) for n in names}
 duree = sum(len(noisy[n]) for n in names) / FS
 
 # Mêmes boucles chronométrées que run_wiener_tp2.py, répétées N_REP fois

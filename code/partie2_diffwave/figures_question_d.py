@@ -1,7 +1,7 @@
 """Question d : figures du rapport, à partir des zips de résultats (lus, jamais modifiés).
 
-- figs/sisdr_entree_sortie.png : SI-SDR de sortie en fonction du SI-SDR d'entrée (un point par fichier)
-- figs/spectrogrammes_p232_003.png : grille 3 x 2 des spectrogrammes de p232_003
+- figures/partie2/sisdr_entree_sortie.png : SI-SDR de sortie en fonction du SI-SDR d'entrée (un point par fichier)
+- figures/partie2/spectrogrammes_p232_003.png : grille 3 x 2 des spectrogrammes de p232_003
 Usage : python figures_question_d.py   (après run_wiener_tp2.py et les deux notebooks)
 """
 import io, os, zipfile
@@ -13,13 +13,13 @@ from scipy.signal import stft
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.abspath(os.path.join(ICI, '..', '..'))
-FIGS = os.path.join(PROJECT, 'figs'); os.makedirs(FIGS, exist_ok=True)
+FIGS = os.path.join(PROJECT, 'figures', 'partie2'); os.makedirs(FIGS, exist_ok=True)
 FS, EXEMPLE = 16000, 'p232_003.wav'
 plt.rcParams.update({'font.size': 10, 'axes.titlesize': 10, 'axes.labelsize': 10,
                      'xtick.labelsize': 9.5, 'ytick.labelsize': 9.5, 'legend.fontsize': 9.5})
 
 def lire_zip(nom, membre):
-    with zipfile.ZipFile(os.path.join(PROJECT, nom)) as z:        # lecture seule
+    with zipfile.ZipFile(os.path.join(PROJECT, 'resultats', nom)) as z:        # lecture seule
         return z.read(membre)
 
 # --- 1. Nuage de points SI-SDR ---------------------------------------------------
@@ -54,8 +54,8 @@ def wav_zip(nom, membre):
     x, fs = sf.read(io.BytesIO(lire_zip(nom, membre))); assert fs == FS
     return x
 
-versions = {'Propre': charger_16k(os.path.join(PROJECT, 'audios', 'clean', EXEMPLE)),
-            'Bruité': charger_16k(os.path.join(PROJECT, 'audios', 'noisy', EXEMPLE)),
+versions = {'Propre': charger_16k(os.path.join(PROJECT, 'donnees', 'audios', 'clean', EXEMPLE)),
+            'Bruité': charger_16k(os.path.join(PROJECT, 'donnees', 'audios', 'noisy', EXEMPLE)),
             'Wiener TP2 réaliste': wav_zip('resultats_wiener_tp2_v2.zip', f'wiener_tp2_realiste/{EXEMPLE}'),
             'Wiener TP2 oracle': wav_zip('resultats_wiener_tp2_v2.zip', f'wiener_tp2_oracle/{EXEMPLE}'),
             'CDiffuSE': wav_zip('resultats_cdiffuse.zip', f'cdiffuse/{EXEMPLE}'),

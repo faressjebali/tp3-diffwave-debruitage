@@ -3,8 +3,8 @@
 Variantes : « Wiener TP2 oracle » (r_d sur le signal propre) et « Wiener TP2 réaliste »
 (r_d = r_x - r_v, r_v estimé sur les 100 premières ms du signal bruité).
 Scores de bruité / CDiffuSE / SGMSE+ repris des zips existants (lus, jamais modifiés).
-Sortie : TP3/resultats_wiener_tp2_v2.zip (v2 : bords complétés par des zéros ;
-l'ancien resultats_wiener_tp2.zip n'est pas modifié).
+Sortie : TP3/resultats/resultats_wiener_tp2_v2.zip
+(v2 : bords du signal complétés par des zéros).
 Usage : python run_wiener_tp2.py   (depuis n'importe quel dossier)
 """
 import io, os, sys, time, json, glob, shutil, zipfile, tempfile, platform
@@ -81,7 +81,7 @@ print('\n'.join(lignes_valid))
 # 2. Données : mêmes 20 paires, rééchantillonnées à 16 kHz comme dans les notebooks
 # ---------------------------------------------------------------------------
 shutil.rmtree(WORK, ignore_errors=True)
-names = sorted(os.path.basename(f) for f in glob.glob(os.path.join(PROJECT, 'audios', 'noisy', '*.wav')))
+names = sorted(os.path.basename(f) for f in glob.glob(os.path.join(PROJECT, 'donnees', 'audios', 'noisy', '*.wav')))
 
 def charger_16k(chemin):
     # Comme dans les notebooks : librosa.load(sr=16000), écriture en WAV (PCM 16 bits par défaut), relecture
@@ -89,8 +89,8 @@ def charger_16k(chemin):
     tampon = io.BytesIO(); sf.write(tampon, x, FS, format='WAV'); tampon.seek(0)
     return sf.read(tampon)[0]
 
-clean = {n: charger_16k(os.path.join(PROJECT, 'audios', 'clean', n)) for n in names}
-noisy = {n: charger_16k(os.path.join(PROJECT, 'audios', 'noisy', n)) for n in names}
+clean = {n: charger_16k(os.path.join(PROJECT, 'donnees', 'audios', 'clean', n)) for n in names}
+noisy = {n: charger_16k(os.path.join(PROJECT, 'donnees', 'audios', 'noisy', n)) for n in names}
 duree_audio = sum(len(noisy[n]) for n in names) / FS
 
 # ---------------------------------------------------------------------------
@@ -123,8 +123,8 @@ df_tp2 = pd.DataFrame(lignes)
 def lire_csv(zip_path):
     with zipfile.ZipFile(zip_path) as z:                 # lecture seule
         return pd.read_csv(io.BytesIO(z.read('metriques_par_fichier.csv')))
-df_sg = lire_csv(os.path.join(PROJECT, 'resultats_sgmse.zip'))
-df_cd = lire_csv(os.path.join(PROJECT, 'resultats_cdiffuse.zip'))
+df_sg = lire_csv(os.path.join(PROJECT, 'resultats', 'resultats_sgmse.zip'))
+df_cd = lire_csv(os.path.join(PROJECT, 'resultats', 'resultats_cdiffuse.zip'))
 # Contrôle : le « Bruité » est identique dans les deux zips et égal à celui recalculé ici
 bruite_ici = pd.DataFrame([{'fichier': n, **scores(clean[n], noisy[n])} for n in names]).set_index('fichier')
 for nom_zip, d in [('sgmse', df_sg), ('cdiffuse', df_cd)]:
@@ -151,8 +151,8 @@ with open(os.path.join(OUT, 'temps_calcul.txt'), 'w', encoding='utf-8') as fh:
     for meth in sorties:
         fh.write(f'  {meth} : {temps[meth]:.2f} s, RTF = {temps[meth]/duree_audio:.4f}\n')
     fh.write(f'Durée audio totale : {duree_audio:.1f} s ({len(names)} fichiers)\n\n')
-    fh.write('--- repris de resultats_cdiffuse.zip ---\n' + lire_txt(os.path.join(PROJECT, 'resultats_cdiffuse.zip')))
-    fh.write('\n--- repris de resultats_sgmse.zip ---\n' + lire_txt(os.path.join(PROJECT, 'resultats_sgmse.zip')))
+    fh.write('--- repris de resultats_cdiffuse.zip ---\n' + lire_txt(os.path.join(PROJECT, 'resultats', 'resultats_cdiffuse.zip')))
+    fh.write('\n--- repris de resultats_sgmse.zip ---\n' + lire_txt(os.path.join(PROJECT, 'resultats', 'resultats_sgmse.zip')))
 with open(os.path.join(OUT, 'validation_portage.txt'), 'w', encoding='utf-8') as fh:
     fh.write('\n'.join(lignes_valid) + '\n')
 print(open(os.path.join(OUT, 'temps_calcul.txt'), encoding='utf-8').read())
@@ -182,8 +182,8 @@ def wav_zip(zip_path, membre):
 versions = {'Propre': clean[EXEMPLE], 'Bruité': noisy[EXEMPLE],
             'Wiener TP2 réaliste': sorties['Wiener TP2 réaliste'][EXEMPLE],
             'Wiener TP2 oracle': sorties['Wiener TP2 oracle'][EXEMPLE],
-            'CDiffuSE': wav_zip(os.path.join(PROJECT, 'resultats_cdiffuse.zip'), f'cdiffuse/{EXEMPLE}'),
-            'SGMSE+': wav_zip(os.path.join(PROJECT, 'resultats_sgmse.zip'), f'sgmse/{EXEMPLE}')}
+            'CDiffuSE': wav_zip(os.path.join(PROJECT, 'resultats', 'resultats_cdiffuse.zip'), f'cdiffuse/{EXEMPLE}'),
+            'SGMSE+': wav_zip(os.path.join(PROJECT, 'resultats', 'resultats_sgmse.zip'), f'sgmse/{EXEMPLE}')}
 fig, axes = plt.subplots(len(versions), 1, figsize=(9, 12), sharex=True)
 for ax, (titre, x) in zip(axes, versions.items()):
     f, tt, X = stft(x, FS, nperseg=512, noverlap=384)
@@ -200,5 +200,5 @@ fig.savefig(os.path.join(FIGS, 'wiener_tp2_spectrogrammes_p232_003.png'), dpi=20
 os.makedirs(os.path.join(OUT, 'code'))
 for f in ['wiener_tp2.py', 'run_wiener_tp2.py']:
     shutil.copy(os.path.join(ICI, f), os.path.join(OUT, 'code', f))
-archive = shutil.make_archive(os.path.join(PROJECT, 'resultats_wiener_tp2_v2'), 'zip', OUT)
+archive = shutil.make_archive(os.path.join(PROJECT, 'resultats', 'resultats_wiener_tp2_v2'), 'zip', OUT)
 print('Zip écrit :', archive)

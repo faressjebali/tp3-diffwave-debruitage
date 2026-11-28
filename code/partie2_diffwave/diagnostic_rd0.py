@@ -21,7 +21,7 @@ def charger_16k(chemin):
     return sf.read(tampon)[0]
 
 parts = {}
-for f in sorted(glob.glob(os.path.join(PROJECT, 'audios', 'noisy', '*.wav'))):
+for f in sorted(glob.glob(os.path.join(PROJECT, 'donnees', 'audios', 'noisy', '*.wav'))):
     x = charger_16k(f)
     rv0 = xcorr_biased(x[:T_BRUIT], P)[0]          # puissance du bruit estimée (100 ms)
     xc = _completer(x, L)                           # mêmes trames que le filtre
