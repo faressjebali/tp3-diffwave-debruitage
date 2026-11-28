@@ -12,6 +12,7 @@ comparé au filtre de Wiener du TP2.
 | `test_sgmse.ipynb` | SGMSE+ (référence) sur Google Colab (GPU T4). |
 | `wiener_tp2.py` | Portage Python du filtre de Wiener RIF par trames du TP2 (`separation_ola.m`) : variantes oracle et réaliste. |
 | `run_wiener_tp2.py` | Applique les deux variantes aux 20 paires, calcule les indicateurs, regroupe les résultats des 5 méthodes. |
+| `mesure_temps_wiener.py` | Temps du Wiener (réaliste et oracle) : médiane de 5 exécutions ; vérifie que les sorties et indicateurs sont inchangés, puis met à jour `temps_calcul.txt` dans le zip v2. |
 | `diagnostic_rd0.py` | Part des trames où r_d(0) ≤ 0 dans la variante réaliste. |
 | `figures_question_d.py` | Figures du rapport (nuage SI-SDR entrée/sortie, spectrogrammes). |
 
@@ -35,6 +36,7 @@ comparé au filtre de Wiener du TP2.
    pip install numpy scipy pandas soundfile librosa matplotlib pesq pystoi
    cd code/partie2_diffwave
    python run_wiener_tp2.py      # -> resultats_wiener_tp2_v2.zip
+   python mesure_temps_wiener.py # temps (médiane de 5), machine au repos
    python diagnostic_rd0.py
    python figures_question_d.py  # -> figs/
    ```
@@ -44,11 +46,11 @@ comparé au filtre de Wiener du TP2.
 | Méthode | PESQ | ESTOI | SI-SDR (dB) | RTF | Matériel |
 |---|---|---|---|---|---|
 | Signal bruité | 2,44 | 0,90 | 9,94 | – | – |
-| Wiener TP2 réaliste | 2,02 | 0,81 | 6,80 | 0,015 | CPU |
-| Wiener TP2 oracle | 2,88 | 0,93 | 15,66 | 0,031 | CPU |
+| Wiener TP2 réaliste | 2,02 | 0,81 | 6,80 | 0,013 | CPU |
+| Wiener TP2 oracle | 2,88 | 0,93 | 15,66 | 0,019 | CPU |
 | CDiffuSE (6 étapes) | 2,80 | 0,88 | 13,14 | 8,49 | CPU i5-1334U |
 | SGMSE+ | 3,26 | 0,94 | 19,28 | 4,50 | GPU T4 |
 
 CDiffuSE améliore nettement le signal bruité, surtout à faible RSB, mais reste sous le Wiener oracle ;
 SGMSE+ dépasse l'oracle. Le Wiener réaliste échoue sur ce bruit non stationnaire. Les temps CPU et
-GPU ne sont pas comparables entre eux.
+GPU ne sont pas comparables entre eux ; temps du Wiener : médiane de 5 exécutions.
